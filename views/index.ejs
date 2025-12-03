@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Tracking App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+        integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<style>
+    body {
+        background: linear-gradient(180deg, #071712 0%, #050f0a 100%);
+    }
+
+    .side-by-side {
+        display: flex;
+        /* align-items: center; */
+        justify-content: space-around;
+    }
+
+    .dash-sidebar {
+        width: 260px;
+        background: linear-gradient(180deg, #071712 0%, #050f0a 100%);
+        border-right: 1px solid #163125;
+        padding: 18px 18px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        z-index: 2;
+        color: #00ff93;
+    }
+
+
+    .sidebar-nav {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: #9fbdac;
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 1px solid transparent;
+        position: relative;
+        transition: all 0.14s ease-out;
+    }
+
+    .nav-item::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #32473a;
+    }
+
+    .nav-item:hover {
+        background: #0b1e15;
+        color: #ddfff0;
+        border-color: #163125;
+    }
+
+    .nav-item.active {
+        background: radial-gradient(circle at left, rgba(0, 255, 147, 0.15), #071712 60%);
+        border-color: #00ff93;
+        color: #e9fff4;
+    }
+
+    .nav-item.active::before {
+        background: #00ff93;
+        box-shadow: 0 0 8px rgba(0, 255, 147, 0.7);
+    }
+
+
+    .logo-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 2px solid #00ff93;
+        box-shadow: 0 0 14px rgba(0, 255, 147, 0.4);
+        position: relative;
+    }
+
+    .logo-mark::before,
+    .logo-mark::after {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 255, 147, 0.7);
+    }
+
+    .sidebar-title {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .sidebar-title .small-label {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: #8abfa2;
+        text-transform: uppercase;
+    }
+
+    .sidebar-title .big-label {
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #f3fff9;
+        opacity: 0.9;
+    }
+
+
+    .sidebar-footer {
+        margin-top: 18px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #020905;
+        border: 1px solid #163125;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        color: #a0b7aa;
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+    }
+
+    .status-dot.green {
+        background: #13f28b;
+        box-shadow: 0 0 8px rgba(18, 242, 139, 0.9);
+    }
+
+    .status-dot.yellow {
+        background: #ffc857;
+    }
+
+    .status-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+</style>
+
+<body>
+  <script>
+    setTimeout(function () {
+      alert("You are 200m far from Enemy.");
+    }, 5000); 
+  </script>
+    <div class="side-by-side">
+        <!-- LEFT SIDEBAR -->
+        <aside class="dash-sidebar">
+            <div class="sidebar-top">
+                <div class="logo-mark"></div>
+                <div class="sidebar-title">
+                    <span class="small-label">COMMAND HQ</span>
+                    <span class="big-label">LIVE TRACKING SYSTEM</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item ">
+                    <span>Home</span>
+                </a>
+                <a href="#soldiers" class="nav-item">
+                    <span>Soldiers</span>
+                </a>
+                <a href="/maps" class="nav-item active">
+                    <span>Maps</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-dot green"></div>
+                <div class="status-text">
+                    <div>Encrypted Link: Stable</div>
+                    <div>Latency: 62 ms</div>
+                </div>
+            </div>
+        </aside>
+
+        <div id="map"></div>
+
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+        integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
+        integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
+        crossorigin="anonymous"></script>
+
+    <script src="/js/script.js">
+
+    </script>
+
+</body>
+
+</html>

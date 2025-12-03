@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NSG Commander Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body class="dash-body">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="dash-sidebar">
+        <div class="sidebar-top">
+            <div class="logo-mark"></div>
+            <div class="sidebar-title">
+                <span class="small-label">COMMAND HQ</span>
+                <span class="big-label">LIVE TRACKING SYSTEM</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="nav-item active">
+                <span>Home</span>
+            </a>
+            <a href="/soldiers" class="nav-item">
+                <span>Soldiers</span>
+            </a>
+            <a href="/" class="nav-item">
+                <span>Maps</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot green"></div>
+            <div class="status-text">
+                <div>Encrypted Link: Stable</div>
+                <div>Latency: 62 ms</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <main class="dash-main">
+
+        <!-- TOP BAR -->
+        <header class="dash-header">
+            <div class="header-left">
+                <div class="header-label">COMMANDER DASHBOARD</div>
+                <h1>LIVE LOCATION TRACKING</h1>
+                <span class="header-sub">Operational Picture (Demo Mode)</span>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary">Secure Channel: AES-256</button>
+                <button class="btn btn-primary">Send Broadcast</button>
+            </div>
+        </header>
+
+        <section class="dash-content">
+
+            <!-- MAP + RIGHT PANEL -->
+            <div class="top-section">
+
+                <!-- MAP AREA -->
+                <section class="map-wrapper" id="maps">
+                    <div class="map-header">
+                        <div class="compass">
+                            <span>N</span><span>E</span><span>S</span><span>W</span>
+                        </div>
+                        <div class="map-meta">
+                            <span>Heading: 38°</span>
+                        </div>
+                    </div>
+
+                    <!-- Yaha tumhara real map aayega (Leaflet/Mapbox etc) -->
+                    <div id="map" class="map-canvas">
+                        
+                        <button class="btn btn-primary"
+                        style="position: absolute;top: 50%;left: 40%;text-decoration: none;"
+                        >
+                            <a href="/" style="text-decoration: none;font-weight: bold; color: #000;">Open Full Map</a>
+                        </button>
+
+                    </div>
+
+                    <div class="map-footer">
+                        <span>500 m</span>
+                        <span>Lat: 33.64887</span>
+                        <span>Lng: 73.04897</span>
+                    </div>
+                </section>
+
+                <!-- RIGHT SIDE: SPEED GAUGE + UNITS LIST -->
+                <aside class="right-panel">
+
+                    <!-- SPEED GAUGE CARD -->
+                    <div class="card speed-card">
+                        <div class="card-header">
+                            <span>SPEED GAUGE</span>
+                            <% if (commandos[0]) { %>
+                                <span class="badge">
+                                    <%= commandos[0].name %>
+                                </span>
+                                <% } %>
+                        </div>
+                        <div class="speed-gauge-body">
+                            <!-- You can later replace with SVG gauge / canvas -->
+                            <div class="speed-value">
+                                <div class="label">CURRENT SPEED</div>
+                                <div class="value">
+                                    <%= commandos[0] ? commandos[0].speed : 0 %> km/h
+                                </div>
+                            </div>
+                            <div class="speed-meta">
+                                <div>AVG (5m)</div>
+                                <div>5.3</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UNITS IN FIELD CARD -->
+                    <div class="card units-card" id="soldiers">
+                        <div class="card-header">
+                            <span>Operation Team</span>
+                            <span class="muted">Units In Field</span>
+                            <span class="live-pill">Live • <%= commandos.length %></span>
+                        </div>
+
+                        <div class="units-list">
+                            <% commandos.forEach(function(c){ %>
+                                <div class="unit-row">
+                                    <div class="unit-left">
+                                        <div class="unit-avatar">
+                                            <%= c.code %>
+                                        </div>
+                                        <div>
+                                            <div class="unit-name">
+                                                <%= c.name %>
+                                            </div>
+                                            <div class="unit-rank">
+                                                <%= c.rank %>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="unit-middle">
+                                        <div class="unit-coord">
+                                            <span class="label">LATITUDE</span>
+                                            <span>
+                                                <%= c.lat %>
+                                            </span>
+                                        </div>
+                                        <div class="unit-coord">
+                                            <span class="label">LONGITUDE</span>
+                                            <span>
+                                                <%= c.lng %>
+                                            </span>
+                                        </div>
+                                        <div class="unit-coord">
+                                            <span class="label">SPEED</span>
+                                            <span>
+                                                <%= c.speed %> km/h
+                                            </span>
+                                        </div>
+                                        <div class="unit-coord">
+                                            <span class="label">HEADING</span>
+                                            <span>
+                                                <%= c.heading %>°
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="unit-right">
+                                        <span
+                                            class="status-dot <%= c.status === 'Active' ? 'green' : 'yellow' %>"></span>
+                                        <span class="status-text">
+                                            <%= c.status %>
+                                        </span>
+                                        <button class="btn btn-ghost small">Focus</button>
+                                        <button class="btn btn-primary small">Direct Connect</button>
+                                    </div>
+                                </div>
+                                <% }); %>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+
+            <!-- BOTTOM SUMMARY STRIP -->
+            <section class="bottom-strip">
+                <div class="strip-card">
+                    <div class="label">TOTAL SOLDIERS</div>
+                    <div class="big-number">
+                        <%= total %>
+                    </div>
+                    <div class="strip-actions">
+                        <button class="btn btn-primary">Send Broadcast</button>
+                        <button class="btn btn-danger">Emergency Alert</button>
+                        <button class="btn btn-secondary">Assign Mission</button>
+                    </div>
+                </div>
+
+                <div class="strip-card">
+                    <div class="label">ACTIVE</div>
+                    <div class="big-number">
+                        <%= active %>
+                    </div>
+                </div>
+
+                <div class="strip-card">
+                    <div class="label">AVG SPEED</div>
+                    <div class="big-number">
+                        <%= avgSpeed %> km/h
+                    </div>
+                </div>
+
+                <div class="strip-card">
+                    <div class="label">ALERTS (24H)</div>
+                    <div class="big-number">
+                        <%= alerts24h %>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="/js/dashboard.js"></script> <!-- map + interactions -->
+</body>
+
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NSG | Soldiers</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <style>
+        .soldiers-page {
+            min-height: 100vh;
+            display: flex;
+            background: radial-gradient(circle at top left, #071e15 0, #020706 60%, #000 100%);
+            color: #e9fff4;
+        }
+
+        .soldiers-main {
+            flex: 1;
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .soldiers-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid #163125;
+            background: radial-gradient(circle at left, rgba(0, 255, 147, 0.08), rgba(7, 23, 18, 0.95));
+        }
+
+        .soldiers-header-title {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .soldiers-header-title span:first-child {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #86c9a5;
+        }
+
+        .soldiers-header-title h1 {
+            font-size: 20px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .soldiers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .soldier-card {
+            background: #050f0a;
+            border-radius: 14px;
+            border: 1px solid #163125;
+            padding: 14px 14px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .soldier-card-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .soldier-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: radial-gradient(circle at top, #00ff93, #013b27);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #02130a;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .soldier-name {
+            font-size: 15px;
+            color: #f3fff9;
+        }
+
+        .soldier-rank {
+            font-size: 12px;
+            color: #8daea0;
+        }
+
+        .soldier-status {
+            margin-left: auto;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #163125;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+        }
+
+        .status-dot.green {
+            background: #13f28b;
+            box-shadow: 0 0 8px rgba(18, 242, 139, 0.9);
+        }
+
+        .status-dot.yellow {
+            background: #ffc857;
+        }
+
+        .status-dot.red {
+            background: #ff3b3b;
+        }
+
+        .soldier-body {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .field-label {
+            font-size: 9px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #7da996;
+        }
+
+        .field-value {
+            font-size: 11px;
+            color: #e9fff5;
+        }
+
+        .soldier-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .soldier-actions .btn {
+            flex: 1;
+        }
+
+        /* ===============================
+   SOLDIER CARD (PRO LEVEL DESIGN)
+   =============================== */
+
+.soldier-card {
+  background: linear-gradient(180deg, #06140f, #030a07);
+  border-radius: 14px;
+  border: 1px solid rgba(0, 255, 147, 0.18);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.soldier-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(0, 255, 147, 0.35);
+}
+
+/* ------ HEADER ------ */
+
+.soldier-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.soldier-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00ff93, #009b63);
+  color: #02130a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 0 16px rgba(0, 255, 147, 0.5);
+}
+
+.soldier-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.soldier-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4fff9;
+}
+
+.soldier-rank {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #8bbfa5;
+}
+
+/* ------ STATUS BADGE ------ */
+
+.soldier-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  border-radius: 999px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.soldier-status .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Dynamic statuses */
+.soldier-status.active {
+  border-color: #00ff93;
+  color: #00ff93;
+}
+
+.soldier-status.active .status-dot {
+  background: #00ff93;
+  box-shadow: 0 0 8px #00ff93;
+}
+
+.soldier-status.idle {
+  border-color: #ffc857;
+  color: #ffc857;
+}
+
+.soldier-status.idle .status-dot {
+  background: #ffc857;
+}
+
+.soldier-status.alert {
+  border-color: #ff3b3b;
+  color: #ff3b3b;
+}
+
+.soldier-status.alert .status-dot {
+  background: #ff3b3b;
+  box-shadow: 0 0 8px #ff3b3b;
+}
+
+/* ------ INFO GRID ------ */
+
+.soldier-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 12px;
+  padding: 8px 2px 2px;
+  font-size: 11px;
+}
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7da996;
+}
+
+.info-value {
+  font-weight: 500;
+  color: #e9fff5;
+}
+
+/* ------ FOOTER ACTIONS ------ */
+
+.soldier-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.soldier-actions .btn {
+  flex: 1;
+  border-radius: 999px;
+  font-size: 10px;
+  padding: 6px 0;
+  letter-spacing: 0.14em;
+  transition: all 0.15s ease;
+}
+
+.soldier-actions .btn.btn-ghost {
+  border: 1px solid #1e3f32;
+  color: #b6d6c5;
+}
+
+.soldier-actions .btn.btn-ghost:hover {
+  background: rgba(0, 255, 147, 0.06);
+}
+
+.soldier-actions .btn.btn-primary {
+  background: #00ff93;
+  color: #02130a;
+  box-shadow: 0 0 16px rgba(0, 255, 147, 0.45);
+}
+
+.soldier-actions .btn.btn-primary:hover {
+  box-shadow: 0 0 22px rgba(0, 255, 147, 0.9);
+}
+
+        @media (max-width: 720px) {
+            .soldiers-page {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="soldiers-page">
+
+    <!-- Left Sidebar reuse -->
+    <aside class="dash-sidebar">
+        <div>
+            <div class="sidebar-top">
+                <div class="logo-mark"></div>
+                <div class="sidebar-title">
+                    <span class="small-label">COMMAND HQ</span>
+                    <span class="big-label">LIVE TRACKING SYSTEM</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item">
+                    <span>Home</span>
+                </a>
+                <a href="/soldiers" class="nav-item active">
+                    <span>Soldiers</span>
+                </a>
+                <a href="/" class="nav-item">
+                    <span>Maps</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot green"></div>
+            <div class="status-text">
+                <div>Encrypted Link: Stable</div>
+                <div>Latency: 62 ms</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="soldiers-main">
+
+        <header class="soldiers-header">
+            <div class="soldiers-header-title">
+                <span>Personnel Overview</span>
+                <h1>SOLDIERS IN FIELD</h1>
+            </div>
+            <div>
+                <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <section class="soldiers-grid">
+            <% soldiers.forEach(function(s) { %>
+                <article class="soldier-card">
+                    <div class="soldier-card-top">
+                        <div class="soldier-avatar"><%= s.code %></div>
+                        <div>
+                            <div class="soldier-name"><%= s.name %></div>
+                            <div class="soldier-rank"><%= s.rank %></div>
+                        </div>
+                        <div class="soldier-status">
+                            <span class="status-dot 
+                                <%= s.status === 'Active' ? 'green' : (s.status === 'Idle' ? 'yellow' : 'red') %>">
+                            </span>
+                            <span><%= s.status %></span>
+                        </div>
+                    </div>
+
+                    <div class="soldier-body">
+                        <div>
+                            <div class="field-label">Latitude</div>
+                            <div class="field-value"><%= s.lat %></div>
+                        </div>
+                        <div>
+                            <div class="field-label">Longitude</div>
+                            <div class="field-value"><%= s.lng %></div>
+                        </div>
+                        <div>
+                            <div class="field-label">Speed</div>
+                            <div class="field-value"><%= s.speed %> km/h</div>
+                        </div>
+                        <div>
+                            <div class="field-label">Heading</div>
+                            <div class="field-value"><%= s.heading %>°</div>
+                        </div>
+                    </div>
+
+                    <div class="soldier-actions">
+                        <button class="btn btn-ghost small">View Profile</button>
+                        <a href="/" class="btn btn-primary small">Focus on Map</a>
+                    </div>
+                </article>
+            <% }) %>
+        </section>
+
+    </main>
+
+</body>
+</html>
