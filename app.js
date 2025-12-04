@@ -5,7 +5,13 @@ const http = require('http');
 const socketio = require('socket.io');
 
 const server = http.createServer(app);
-const io = socketio(server);
+
+const io = socketio(server, {
+    cors: {
+        origin: "*",
+        methods: ["GET", "POST"]
+    }
+});
 
 // ---------- VIEW ENGINE + STATIC ----------
 app.set('view engine', 'ejs');
@@ -75,9 +81,13 @@ app.get('/dashboard', (req, res) => {
 });
 
 // ---------- SERVER START ----------
-server.listen(3000, () => {
-    console.log('Server running on port 3000');
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, () => {
+    console.log('Server running on port ' + PORT);
 });
+
+
 
 // Soldiers Page – saare soldiers list ke form me
 app.get('/soldiers', (req, res) => {
